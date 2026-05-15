@@ -1,0 +1,264 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SalaryManager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesiredWidth="500" d:DesiredHeight="800"
+        x:Class="SalaryManager.Views.RegistrationForm"
+        x:DataType="vm:RegistrationFormViewModel"
+        Title="RegistrationForm"
+        Width="500"
+        Height="800"
+        WindowStartupLocation="CenterOwner"
+        CanResize="true"
+        Background="#E9ECEF">
+
+    <Design.DataContext>
+        <vm:RegistrationFormViewModel/>
+    </Design.DataContext>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="30">
+            <Grid.Styles>
+                <!-- TextBox Hover and Focus Styles -->
+                <Style Selector="TextBox">
+                    <Setter Property="Foreground" Value="#000000"/>
+                    <Setter Property="CaretBrush" Value="#000000"/>
+                </Style>
+                <Style Selector="TextBox:focus">
+                    <Setter Property="BorderBrush" Value="#007BFF"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                    <Setter Property="Foreground" Value="#000000"/>
+                    <Setter Property="CaretBrush" Value="#000000"/>
+                </Style>
+                <Style Selector="TextBox:pointerover">
+                    <Setter Property="BorderBrush" Value="#80BDFF"/>
+                    <Setter Property="Foreground" Value="#000000"/>
+                </Style>
+                
+                <!-- ComboBox Hover and Focus Styles -->
+                <Style Selector="ComboBox">
+                    <Setter Property="Foreground" Value="#000000"/>
+                </Style>
+                <Style Selector="ComboBox:focus">
+                    <Setter Property="BorderBrush" Value="#007BFF"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                    <Setter Property="Foreground" Value="#000000"/>
+                </Style>
+                <Style Selector="ComboBox:pointerover">
+                    <Setter Property="BorderBrush" Value="#80BDFF"/>
+                    <Setter Property="Foreground" Value="#000000"/>
+                </Style>
+            </Grid.Styles>
+            
+            <StackPanel Spacing="15">
+            
+            <!-- Employee ID -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Employee ID" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <TextBox Name="EmployeeIdTextBox" 
+                         Text="{Binding EmployeeId}"
+                         Padding="12,10"
+                         Height="40"
+                         Background="#FFFFFF"
+                         Foreground="#000000"
+                         CaretBrush="#000000"
+                         BorderBrush="#6C757D"
+                         BorderThickness="2"
+                         CornerRadius="4"
+                         FontSize="14"
+                         FontWeight="Normal"/>
+            </StackPanel>
+
+            <!-- Employee Name -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Employee Name" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <TextBox Name="EmployeeNameTextBox" 
+                         Text="{Binding EmployeeName}"
+                         Padding="12,10"
+                         Height="40"
+                         Background="#FFFFFF"
+                         Foreground="#000000"
+                         CaretBrush="#000000"
+                         BorderBrush="#6C757D"
+                         BorderThickness="2"
+                         CornerRadius="4"
+                         FontSize="14"
+                         FontWeight="Normal"/>
+            </StackPanel>
+
+            <!-- Employee Type -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Employee Type" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <TextBox Name="EmployeeTypeTextBox" 
+                         Text="{Binding EmployeeType}"
+                         Padding="12,10"
+                         Height="40"
+                         Background="#FFFFFF"
+                         Foreground="#000000"
+                         CaretBrush="#000000"
+                         BorderBrush="#6C757D"
+                         BorderThickness="2"
+                         CornerRadius="4"
+                         FontSize="14"
+                         FontWeight="Normal"/>
+            </StackPanel>
+
+            <!-- Designation -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Designation" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <TextBox Name="DesignationTextBox" 
+                         Text="{Binding Designation}"
+                         Padding="12,10"
+                         Height="40"
+                         Background="#FFFFFF"
+                         Foreground="#000000"
+                         CaretBrush="#000000"
+                         BorderBrush="#6C757D"
+                         BorderThickness="2"
+                         CornerRadius="4"
+                         FontSize="14"
+                         FontWeight="Normal"/>
+            </StackPanel>
+
+            <!-- Department -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Department" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <TextBox Name="DepartmentTextBox" 
+                         Text="{Binding Department}"
+                         Padding="12,10"
+                         Height="40"
+                         Background="#FFFFFF"
+                         Foreground="#000000"
+                         CaretBrush="#000000"
+                         BorderBrush="#6C757D"
+                         BorderThickness="2"
+                         CornerRadius="4"
+                         FontSize="14"
+                         FontWeight="Normal"/>
+            </StackPanel>
+
+            <!-- Basic Salary -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Basic Salary" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <TextBox Name="BasicSalaryTextBox" 
+                         Text="{Binding BasicSalary}"
+                         Padding="12,10"
+                         Height="40"
+                         Background="#FFFFFF"
+                         Foreground="#000000"
+                         CaretBrush="#000000"
+                         BorderBrush="#6C757D"
+                         BorderThickness="2"
+                         CornerRadius="4"
+                         FontSize="14"
+                         FontWeight="Normal"/>
+            </StackPanel>
+
+            <!-- Present Address -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Present Address" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <TextBox Name="PresentAddressTextBox" 
+                         Text="{Binding PresentAddress}"
+                         Padding="12,10"
+                         Height="40"
+                         Background="#FFFFFF"
+                         Foreground="#000000"
+                         CaretBrush="#000000"
+                         BorderBrush="#6C757D"
+                         BorderThickness="2"
+                         CornerRadius="4"
+                         FontSize="14"
+                         FontWeight="Normal"/>
+            </StackPanel>
+
+            <!-- Permanent Address -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Permanent Address" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <TextBox Name="PermanentAddressTextBox" 
+                         Text="{Binding PermanentAddress}"
+                         Padding="12,10"
+                         Height="40"
+                         Background="#FFFFFF"
+                         Foreground="#000000"
+                         CaretBrush="#000000"
+                         BorderBrush="#6C757D"
+                         BorderThickness="2"
+                         CornerRadius="4"
+                         FontSize="14"
+                         FontWeight="Normal"/>
+            </StackPanel>
+
+            <!-- Phone Number -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Phone Number" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <TextBox Name="PhoneNumberTextBox" 
+                         Text="{Binding PhoneNumber}"
+                         Padding="12,10"
+                         Height="40"
+                         Background="#FFFFFF"
+                         Foreground="#000000"
+                         CaretBrush="#000000"
+                         BorderBrush="#6C757D"
+                         BorderThickness="2"
+                         CornerRadius="4"
+                         FontSize="14"
+                         FontWeight="Normal"/>
+            </StackPanel>
+
+            <!-- Gender -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="Gender" FontWeight="SemiBold" Foreground="#2C3E50" FontSize="14"/>
+                <ComboBox Name="GenderComboBox" 
+                          Padding="12,10"
+                          Height="40"
+                          Background="#FFFFFF"
+                          Foreground="#000000"
+                          BorderBrush="#6C757D"
+                          BorderThickness="2"
+                          CornerRadius="4"
+                          HorizontalAlignment="Stretch"
+                          FontSize="14">
+                    <ComboBoxItem Content="Male" IsSelected="True"/>
+                    <ComboBoxItem Content="Female"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Submit Button -->
+            <Button Content="Submit"
+                    Command="{Binding SubmitCommand}"
+                    Background="#007BFF"
+                    Foreground="White"
+                    Padding="30,12"
+                    FontWeight="Bold"
+                    FontSize="16"
+                    HorizontalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    BorderThickness="0"
+                    CornerRadius="8"
+                    Margin="0,30,0,10"
+                    MinWidth="120">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover">
+                        <Setter Property="Background" Value="#0056B3"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                    </Style>
+                    <Style Selector="Button:pressed">
+                        <Setter Property="Background" Value="#004085"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+
+            <!-- Status Message -->
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="#DC3545"
+                       FontWeight="SemiBold"
+                       FontSize="14"
+                       HorizontalAlignment="Center"
+                       TextWrapping="Wrap"
+                       Margin="0,10,0,20"/>
+
+        </StackPanel>
+    </Grid>
+</ScrollViewer>
+</Window>

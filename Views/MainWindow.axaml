@@ -1,0 +1,183 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SalaryManager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesiredWidth="1200" d:DesiredHeight="700"
+        x:Class="SalaryManager.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Teacher Salary Manager"
+        WindowState="Maximized">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid Background="#2C2C2C">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Sidebar -->
+        <StackPanel Grid.Column="0" Background="#1E1E1E" Spacing="20" Margin="20">
+            
+            <!-- Add New Teacher Button -->
+            <Button Content="Add New Teacher" 
+                    Background="#4A4A4A" 
+                    Foreground="White"
+                    BorderBrush="#666666"
+                    BorderThickness="1"
+                    Padding="15,10"
+                    FontSize="12"
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding ShowAddTeacherDialogCommand}"/>
+
+            <!-- Add Salary Information Button -->
+            <Button Content="Add Salary Information" 
+                    Background="#4A4A4A" 
+                    Foreground="White"
+                    BorderBrush="#666666"
+                    BorderThickness="1"
+                    Padding="15,10"
+                    FontSize="12"
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding ShowAddSalaryDialogCommand}"/>
+
+            <!-- Refresh Button -->
+            <Button Content="Refresh" 
+                    Background="#4A4A4A" 
+                    Foreground="White"
+                    BorderBrush="#666666"
+                    BorderThickness="1"
+                    Padding="15,10"
+                    FontSize="12"
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding RefreshCommand}"/>
+
+            <!-- Delete Teacher Button -->
+            <Button Content="Delete Teacher" 
+                    Background="#8B0000" 
+                    Foreground="White"
+                    BorderBrush="#AA0000"
+                    BorderThickness="1"
+                    Padding="15,10"
+                    FontSize="12"
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding DeleteTeacherCommand}"/>
+
+            <!-- Pay Salary Button -->
+            <Button Content="Pay Salary" 
+                    Background="#006400" 
+                    Foreground="White"
+                    BorderBrush="#008000"
+                    BorderThickness="1"
+                    Padding="15,10"
+                    FontSize="12"
+                    FontWeight="SemiBold"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding ShowPaySalaryDialogCommand}"/>
+        </StackPanel>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1" Background="#B0B0B0" Margin="20">
+            <DataGrid Name="TeachersDataGrid"
+                      ItemsSource="{Binding Teachers}"
+                      SelectedItem="{Binding SelectedTeacher}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      GridLinesVisibility="All"
+                      HeadersVisibility="Column"
+                      Background="White"
+                      BorderBrush="#808080"
+                      BorderThickness="1"
+                      Margin="10">
+                
+                <DataGrid.Columns>
+                    <!-- ID Column -->
+                    <DataGridTextColumn Header="ID" 
+                                        Binding="{Binding Id}" 
+                                        Width="50"/>
+                    
+                    <!-- Name Column -->
+                    <DataGridTextColumn Header="Name" 
+                                        Binding="{Binding Name}" 
+                                        Width="120"/>
+                    
+                    <!-- Teacher Type Column -->
+                    <DataGridTextColumn Header="Teacher Type" 
+                                        Binding="{Binding EmployeeType}" 
+                                        Width="120"/>
+                    
+                    <!-- Designation Column -->
+                    <DataGridTextColumn Header="Designation" 
+                                        Binding="{Binding Designation}" 
+                                        Width="120"/>
+                    
+                    <!-- Basic Salary Column -->
+                    <DataGridTextColumn Header="Basic Salary" 
+                                        Binding="{Binding BasicSalary, StringFormat='{}{0:N0}'}" 
+                                        Width="100"/>
+                    
+                    <!-- Phone Column -->
+                    <DataGridTextColumn Header="Phone" 
+                                        Binding="{Binding Phone}" 
+                                        Width="100"/>
+                    
+                    <!-- Present Address Column -->
+                    <DataGridTextColumn Header="Present Address" 
+                                        Binding="{Binding CurrentAddress}" 
+                                        Width="140"/>
+                    
+                    <!-- Permanent Address Column -->
+                    <DataGridTextColumn Header="Permanent Address" 
+                                        Binding="{Binding PermanentAddress}" 
+                                        Width="140"/>
+                    
+                    <!-- Gender Column -->
+                    <DataGridTextColumn Header="Gender" 
+                                        Binding="{Binding Gender}" 
+                                        Width="80"/>
+                </DataGrid.Columns>
+
+                <DataGrid.Styles>
+                    <Style Selector="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#E0E0E0"/>
+                        <Setter Property="Foreground" Value="Black"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="BorderBrush" Value="#808080"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                        <Setter Property="Padding" Value="8,4"/>
+                    </Style>
+                    
+                    <Style Selector="DataGridRow">
+                        <Setter Property="Background" Value="White"/>
+                    </Style>
+                    
+                    <Style Selector="DataGridRow:nth-child(even)">
+                        <Setter Property="Background" Value="#F8F8F8"/>
+                    </Style>
+                    
+                    <Style Selector="DataGridRow:selected /template/ Rectangle#BackgroundRectangle">
+                        <Setter Property="Fill" Value="#316AC5"/>
+                    </Style>
+                    
+                    <Style Selector="DataGridCell">
+                        <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                        <Setter Property="Padding" Value="8,4"/>
+                    </Style>
+                </DataGrid.Styles>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Window>
